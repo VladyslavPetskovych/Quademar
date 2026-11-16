@@ -124,7 +124,7 @@ export const ROOM_CATEGORIES = [
     detailSection: {
       headline: 'Our most exclusive suite',
       intro:
-        'Our most exclusive suite, designed for up to 4 guests, offering exceptional comfort, privacy, and a breathtaking Mediterranean atmosphere. The spacious terrace features a private hydromassage bathtub, perfect for relaxing moments with stunning sea views.\n\nElegantly designed with refined natural textures and premium finishes, the suite includes one double bed along with a comfortable sofa bed. The luxurious bathroom features both a bathtub and a walk-in shower.\n\nGuests can enjoy premium Lalique amenities, branded bathrobes and slippers, minibar, tea station, in-room safe, and access to the heated pool and the hotel restaurant serving refined breakfasts and lunches.',
+        'Our most exclusive suite, designed for up to 4 guests, offering exceptional comfort, privacy, and a breathtaking Mediterranean atmosphere. The spacious terrace features a private hydromassage bathtub, perfect for relaxing moments with stunning sea views.\n\nElegantly designed with refined natural textures and premium finishes, the suite includes one double bed along with a comfortable sofa bed. The luxurious bathroom features both a bathtub and a walk-in shower.\n\nGuests can enjoy premium Lalique amenities, branded slippers, fridge, tea station, in-room safe, and access to the heated pool and the hotel restaurant serving refined breakfasts and lunches.',
       left: [
         {
           label: 'Beds',
@@ -157,8 +157,8 @@ export const ROOM_CATEGORIES = [
           label: 'Features',
           icon: 'features',
           bullets: [
-            'Premium Lalique amenities, bathrobes and slippers',
-            'Minibar, tea station and in-room safe',
+            'Premium Lalique amenities and slippers',
+            'Fridge, tea station and in-room safe',
             'Heated pool and hotel restaurant access',
             'Refined natural textures and Spanish-style interiors',
           ],
@@ -296,7 +296,7 @@ export const ROOM_CATEGORIES = [
     detailSection: {
       headline: 'Spacious family comfort',
       intro:
-        'Guests can enjoy a private balcony, premium Lalique amenities, branded bathrobes and slippers, minibar, tea station, and in-room safe. The suite also includes access to the heated pool and the hotel restaurant serving refined breakfasts and lunches.',
+        'Guests can enjoy a private balcony, premium Lalique amenities, branded slippers, fridge, tea station, and in-room safe. The suite also includes access to the heated pool and the hotel restaurant serving refined breakfasts and lunches.',
       left: [
         {
           label: 'Beds',
@@ -330,8 +330,8 @@ export const ROOM_CATEGORIES = [
           icon: 'features',
           bullets: [
             'Premium Lalique amenities',
-            'Branded bathrobes and slippers',
-            'Minibar, tea station and in-room safe',
+            'Branded slippers',
+            'Fridge, tea station and in-room safe',
             'Heated pool and hotel restaurant access',
           ],
         },
@@ -420,7 +420,7 @@ export const ROOM_CATEGORIES = [
     detailSection: {
       headline: 'Elegant junior comfort',
       intro:
-        'Guests can enjoy a private balcony, premium Lalique amenities, branded bathrobes and slippers, minibar, tea station, and in-room safe. Access to the heated pool and the hotel restaurant serving refined breakfasts and lunches is also included.',
+        'Guests can enjoy a private balcony, premium Lalique amenities, branded slippers, fridge, tea station, and in-room safe. Access to the heated pool and the hotel restaurant serving refined breakfasts and lunches is also included.',
       left: [
         {
           label: 'Beds',
@@ -454,8 +454,8 @@ export const ROOM_CATEGORIES = [
           icon: 'features',
           bullets: [
             'Premium Lalique amenities',
-            'Branded bathrobes and slippers',
-            'Minibar, tea station and in-room safe',
+            'Branded slippers',
+            'Fridge, tea station and in-room safe',
             'Heated pool and hotel restaurant access',
           ],
         },
@@ -565,13 +565,13 @@ export const ROOM_CATEGORIES = [
       { label: '18 m²', icon: 'size' },
     ],
     description:
-      'Elegant and spacious suite for up to 2 guests, available with one double bed or two twin beds upon request. Featuring a private balcony with breathtaking sea views, premium Lalique amenities, branded bathrobes and slippers, minibar, tea station, and in-room safe.',
+      'Elegant and spacious suite for up to 2 guests, available with one double bed or two twin beds upon request. Featuring a private balcony with breathtaking sea views, premium Lalique amenities, branded slippers, fridge, tea station, and in-room safe.',
     ctaLabel: 'View Room',
     ctaTo: '/suites-rooms/standard-view-double',
     classNames: {},
     galleryNarrative: {
       body:
-        'Elegant and spacious suite for up to 2 guests, available with one double bed or two twin beds upon request. Featuring a private balcony with breathtaking sea views, premium Lalique amenities, branded bathrobes and slippers, minibar, tea station, and in-room safe.',
+        'Elegant and spacious suite for up to 2 guests, available with one double bed or two twin beds upon request. Featuring a private balcony with breathtaking sea views, premium Lalique amenities, branded slippers, fridge, tea station, and in-room safe.',
     },
     detailSection: {
       headline: 'Refined comfort with sea views',
@@ -611,8 +611,8 @@ export const ROOM_CATEGORIES = [
           bullets: [
             'Refined Mediterranean décor',
             'Premium Lalique amenities',
-            'Branded bathrobes and slippers',
-            'Minibar, tea station and in-room safe',
+            'Branded slippers',
+            'Fridge, tea station and in-room safe',
             'Heated pool and hotel restaurant access',
           ],
         },
@@ -710,13 +710,13 @@ export const ROOM_CATEGORIES = [
       { label: '15 m²', icon: 'size' },
     ],
     description:
-      'Elegant and relaxing room for up to 2 guests, available with one double bed or two twin beds upon request. Featuring a private balcony with partial sea views, premium Lalique amenities, branded bathrobes and slippers, minibar, tea station, and in-room safe.',
+      'Elegant and relaxing room for up to 2 guests, available with one double bed or two twin beds upon request. Featuring a private balcony with partial sea views, premium Lalique amenities, branded slippers, fridge, tea station, and in-room safe.',
     ctaLabel: 'View Room',
     ctaTo: '/suites-rooms/standard-partial-double',
     classNames: {},
     galleryNarrative: {
       body:
-        'Elegant and relaxing room for up to 2 guests, available with one double bed or two twin beds upon request. Featuring a private balcony with partial sea views, premium Lalique amenities, branded bathrobes and slippers, minibar, tea station, and in-room safe.',
+        'Elegant and relaxing room for up to 2 guests, available with one double bed or two twin beds upon request. Featuring a private balcony with partial sea views, premium Lalique amenities, branded slippers, fridge, tea station, and in-room safe.',
     },
     detailSection: {
       headline: 'Relaxed comfort with partial sea views',
@@ -756,8 +756,8 @@ export const ROOM_CATEGORIES = [
           bullets: [
             'Mediterranean-inspired décor',
             'Premium Lalique amenities',
-            'Branded bathrobes and slippers',
-            'Minibar, tea station and in-room safe',
+            'Branded slippers',
+            'Fridge, tea station and in-room safe',
             'Heated pool and hotel restaurant access',
           ],
         },

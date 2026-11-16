@@ -42,7 +42,7 @@ export const roomsEs = {
     detailSection: {
       headline: 'Nuestra suite más exclusiva',
       intro:
-        'Nuestra suite más exclusiva, pensada para hasta 4 huéspedes, ofrece un confort excepcional, intimidad y una atmósfera mediterránea espectacular. La amplia terraza cuenta con una bañera de hidromasaje privada, perfecta para momentos de relax con vistas al mar.\n\nElegante, con texturas naturales refinadas y acabados premium, incluye una cama doble y un cómodo sofá cama. El baño de lujo dispone de bañera y ducha a ras de suelo.\n\nLos huéspedes disfrutan de amenities premium Lalique, albornoces y zapatillas de la casa, minibar, rincón de té, caja fuerte en la habitación, acceso a la piscina climatizada y al restaurante del hotel con desayunos y comidas refinados.',
+        'Nuestra suite más exclusiva, pensada para hasta 4 huéspedes, ofrece un confort excepcional, intimidad y una atmósfera mediterránea espectacular. La amplia terraza cuenta con una bañera de hidromasaje privada, perfecta para momentos de relax con vistas al mar.\n\nElegante, con texturas naturales refinadas y acabados premium, incluye una cama doble y un cómodo sofá cama. El baño de lujo dispone de bañera y ducha a ras de suelo.\n\nLos huéspedes disfrutan de amenities premium Lalique, zapatillas de la casa, nevera, rincón de té, caja fuerte en la habitación, acceso a la piscina climatizada y al restaurante del hotel con desayunos y comidas refinados.',
       left: [
         { label: 'Camas', icon: 'bed', text: 'Cama doble y sofá cama' },
         { label: 'Superficie', icon: 'size', text: '40 m²' },
@@ -55,8 +55,8 @@ export const roomsEs = {
           label: 'Características',
           icon: 'features',
           bullets: [
-            'Amenities premium Lalique, albornoces y zapatillas',
-            'Minibar, rincón de té y caja fuerte',
+            'Amenities premium Lalique y zapatillas',
+            'Nevera, rincón de té y caja fuerte',
             'Piscina climatizada y restaurante del hotel',
             'Texturas naturales refinadas e interiores de estilo español',
           ],
@@ -110,7 +110,7 @@ export const roomsEs = {
     detailSection: {
       headline: 'Confort familiar con espacio',
       intro:
-        'Los huéspedes pueden disfrutar de balcón privado, amenities Lalique premium, albornoces y zapatillas de la casa, minibar, estación de té y caja fuerte en la habitación. La suite también incluye acceso a la piscina climatizada y al restaurante del hotel con desayunos y almuerzos refinados.',
+        'Los huéspedes pueden disfrutar de balcón privado, amenities Lalique premium, zapatillas de la casa, nevera, estación de té y caja fuerte en la habitación. La suite también incluye acceso a la piscina climatizada y al restaurante del hotel con desayunos y almuerzos refinados.',
       left: [
         { label: 'Camas', icon: 'bed', text: 'Cama doble y sofá cama' },
         { label: 'Superficie', icon: 'size', text: '20 m²' },
@@ -124,8 +124,8 @@ export const roomsEs = {
           icon: 'features',
           bullets: [
             'Amenities Lalique premium',
-            'Albornoces y zapatillas de la casa',
-            'Minibar, rincón de té y caja fuerte',
+            'Zapatillas de la casa',
+            'Nevera, rincón de té y caja fuerte',
             'Piscina climatizada y restaurante del hotel',
           ],
         },
@@ -166,7 +166,7 @@ export const roomsEs = {
     detailSection: {
       headline: 'Confort junior con elegancia',
       intro:
-        'Los huéspedes pueden disfrutar de balcón privado, amenities Lalique premium, albornoces y zapatillas de la casa, minibar, estación de té y caja fuerte en la habitación. También incluye acceso a la piscina climatizada y al restaurante del hotel con desayunos y almuerzos refinados.',
+        'Los huéspedes pueden disfrutar de balcón privado, amenities Lalique premium, zapatillas de la casa, nevera, estación de té y caja fuerte en la habitación. También incluye acceso a la piscina climatizada y al restaurante del hotel con desayunos y almuerzos refinados.',
       left: [
         { label: 'Camas', icon: 'bed', text: 'Cama doble para 2 y cama individual más pequeña para 1' },
         { label: 'Superficie', icon: 'size', text: '20 m²' },
@@ -180,8 +180,8 @@ export const roomsEs = {
           icon: 'features',
           bullets: [
             'Amenities Lalique premium',
-            'Albornoces y zapatillas de la casa',
-            'Minibar, rincón de té y caja fuerte',
+            'Zapatillas de la casa',
+            'Nevera, rincón de té y caja fuerte',
             'Piscina climatizada y restaurante del hotel',
           ],
         },
@@ -221,11 +221,11 @@ export const roomsEs = {
       { label: '18 m²', icon: 'size' },
     ],
     description:
-      'Suite elegante y espaciosa para hasta 2 huéspedes, disponible con cama doble o dos camas individuales bajo petición. Cuenta con balcón privado con impresionantes vistas al mar, amenities Lalique premium, albornoces y zapatillas de la casa, minibar, estación de té y caja fuerte en la habitación.',
+      'Suite elegante y espaciosa para hasta 2 huéspedes, disponible con cama doble o dos camas individuales bajo petición. Cuenta con balcón privado con impresionantes vistas al mar, amenities Lalique premium, zapatillas de la casa, nevera, estación de té y caja fuerte en la habitación.',
     ctaLabel: 'Ver habitación',
     galleryNarrative: {
       body:
-        'Suite elegante y espaciosa para hasta 2 huéspedes, disponible con cama doble o dos camas individuales bajo petición. Cuenta con balcón privado con impresionantes vistas al mar, amenities Lalique premium, albornoces y zapatillas de la casa, minibar, estación de té y caja fuerte en la habitación.',
+        'Suite elegante y espaciosa para hasta 2 huéspedes, disponible con cama doble o dos camas individuales bajo petición. Cuenta con balcón privado con impresionantes vistas al mar, amenities Lalique premium, zapatillas de la casa, nevera, estación de té y caja fuerte en la habitación.',
     },
     detailSection: {
       headline: 'Confort refinado con vistas al mar',
@@ -245,8 +245,8 @@ export const roomsEs = {
           bullets: [
             'Decoración mediterránea refinada',
             'Amenities Lalique premium',
-            'Albornoces y zapatillas de la casa',
-            'Minibar, rincón de té y caja fuerte',
+            'Zapatillas de la casa',
+            'Nevera, rincón de té y caja fuerte',
             'Piscina climatizada y restaurante del hotel',
           ],
         },
@@ -283,11 +283,11 @@ export const roomsEs = {
       { label: '15 m²', icon: 'size' },
     ],
     description:
-      'Habitación elegante y relajante para hasta 2 huéspedes, disponible con cama doble o dos camas individuales bajo petición. Cuenta con balcón privado con vistas parciales al mar, amenities Lalique premium, albornoces y zapatillas de la casa, minibar, estación de té y caja fuerte en la habitación.',
+      'Habitación elegante y relajante para hasta 2 huéspedes, disponible con cama doble o dos camas individuales bajo petición. Cuenta con balcón privado con vistas parciales al mar, amenities Lalique premium, zapatillas de la casa, nevera, estación de té y caja fuerte en la habitación.',
     ctaLabel: 'Ver habitación',
     galleryNarrative: {
       body:
-        'Habitación elegante y relajante para hasta 2 huéspedes, disponible con cama doble o dos camas individuales bajo petición. Cuenta con balcón privado con vistas parciales al mar, amenities Lalique premium, albornoces y zapatillas de la casa, minibar, estación de té y caja fuerte en la habitación.',
+        'Habitación elegante y relajante para hasta 2 huéspedes, disponible con cama doble o dos camas individuales bajo petición. Cuenta con balcón privado con vistas parciales al mar, amenities Lalique premium, zapatillas de la casa, nevera, estación de té y caja fuerte en la habitación.',
     },
     detailSection: {
       headline: 'Confort relajado con vistas parciales al mar',
@@ -307,8 +307,8 @@ export const roomsEs = {
           bullets: [
             'Decoración de inspiración mediterránea',
             'Amenities Lalique premium',
-            'Albornoces y zapatillas de la casa',
-            'Minibar, rincón de té y caja fuerte',
+            'Zapatillas de la casa',
+            'Nevera, rincón de té y caja fuerte',
             'Piscina climatizada y restaurante del hotel',
           ],
         },
