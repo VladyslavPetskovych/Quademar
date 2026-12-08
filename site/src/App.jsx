@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import SplashGate from './components/SplashGate'
 import MainLayout from './components/layout/MainLayout'
+import MetaPixelTracker from './components/MetaPixelTracker'
 import { LanguageProvider } from './i18n/LanguageContext'
 import HomePage from './pages/HomePage'
 
@@ -32,6 +33,7 @@ export default function App({ Router = BrowserRouter, routerProps }) {
     <LanguageProvider>
       <SplashGate>
         <Router {...routerProps}>
+          <MetaPixelTracker />
           <Suspense fallback={null}>
             <Routes>
               <Route path="/" element={<MainLayout />}>
