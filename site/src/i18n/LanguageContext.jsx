@@ -23,6 +23,7 @@ function readStoredLocale() {
   return null
 }
 
+
 function initialLocale() {
   const stored = typeof localStorage !== 'undefined' ? readStoredLocale() : null
   if (stored) return stored
