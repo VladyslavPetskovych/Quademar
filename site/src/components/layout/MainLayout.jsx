@@ -8,9 +8,12 @@ import { buildRouteJsonLd } from '../../seo/structuredDataRoutes'
 import { absoluteUrl, getSiteOrigin } from '../../seo/siteOrigin'
 import { syncDocumentMeta, syncJsonLd } from '../../seo/syncHead'
 import { Header, Footer } from './index'
+import { Snowfall } from '../festive'
+import { useFestiveSeason } from '../../lib/festiveSeason'
 
 export default function MainLayout() {
   const { locale, t } = useLanguage()
+  const festive = useFestiveSeason()
   const [isOverVideo, setIsOverVideo] = useState(true)
   const location = useLocation()
   const navigate = useNavigate()
@@ -89,6 +92,7 @@ export default function MainLayout() {
           <Outlet />
         </main>
         <Footer />
+        {festive && <Snowfall />}
       </div>
     </ComingSoonModalProvider>
   )

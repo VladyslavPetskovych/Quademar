@@ -6,6 +6,8 @@ import { useComingSoonModal } from '../../../context/ComingSoonModalContext'
 import { BOOKING_URL, LANDING_ONLY_NAV, LANDING_UNLOCKED_NAV_IDS, NAV_LINKS } from '../../../config/site'
 import { useLanguage } from '../../../i18n/LanguageContext'
 import { navLabelKey } from '../../../i18n/navLabels'
+import { useFestiveSeason } from '../../../lib/festiveSeason'
+import { FestoonLights, HollySprig, LogoSparkles } from '../../festive'
 import logoWhite from '../../../assets/logo/white/Guardamar_logotype Vertical Version + Descriptor_header.svg'
 import logoDark from '../../../assets/logo/dark/Guardamar_logotype Vertical Version + Descriptor.svg'
 
@@ -13,6 +15,7 @@ export default function Header({ isOverVideo = true, variant = 'default' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const { openComingSoonModal } = useComingSoonModal()
   const { locale, toggleLocale, t } = useLanguage()
+  const festive = useFestiveSeason()
 
   const navLocked = (linkId) => LANDING_ONLY_NAV && !LANDING_UNLOCKED_NAV_IDS.has(linkId)
 
@@ -74,7 +77,7 @@ export default function Header({ isOverVideo = true, variant = 'default' }) {
             </div>
 
             <div className="flex items-center justify-center min-w-0">
-              <Link to="/" className="flex items-center justify-center">
+              <Link to="/" className="relative flex items-center justify-center">
                 {isOverVideo ? (
                   <>
                     <img
@@ -95,6 +98,7 @@ export default function Header({ isOverVideo = true, variant = 'default' }) {
                     className="h-[47px] w-[104px] object-contain lg:h-12 lg:w-auto transition-all duration-300"
                   />
                 )}
+                {festive && <LogoSparkles />}
               </Link>
             </div>
 
@@ -114,7 +118,7 @@ export default function Header({ isOverVideo = true, variant = 'default' }) {
 
               <a
                 href={BOOKING_URL}
-                className={`flex items-center gap-1.5 px-[10px] py-[6px] sm:gap-2 sm:px-5 sm:py-2.5 transition-colors ${
+                className={`relative flex items-center gap-1.5 px-[10px] py-[6px] sm:gap-2 sm:px-5 sm:py-2.5 transition-colors ${
                   isOverVideo
                     ? 'bg-white text-stone-900 hover:bg-stone-100 max-md:bg-[#003d35] max-md:text-white max-md:hover:bg-[#0b4a41]'
                     : 'bg-[#003d35] text-white hover:bg-[#0b4a41]'
@@ -122,6 +126,7 @@ export default function Header({ isOverVideo = true, variant = 'default' }) {
                 aria-label={t('header.bookNow')}
               >
                 <span className="font-sans text-[13px] sm:text-[14px] font-normal leading-none">{t('header.bookNow')}</span>
+                {festive && <HollySprig />}
               </a>
             </div>
           </div>
@@ -183,6 +188,7 @@ export default function Header({ isOverVideo = true, variant = 'default' }) {
             </div>
           </nav>
         </div>
+        {festive && <FestoonLights />}
       </header>
 
       <MenuOverlay isOpen={menuOpen} onClose={() => setMenuOpen(false)} />

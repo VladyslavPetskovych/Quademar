@@ -1,0 +1,54 @@
+/* Seasonal decorations (1 Dec – 14 Jan). All motion stops under prefers-reduced-motion. */
+
+/* ── Festoon lights under the header ────────────────────────────── */
+@keyframes festive-bulb-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.festive-bulb {
+  animation: festive-bulb-glow 3.6s ease-in-out infinite;
+}
+
+/* ── Sparkles around the logo's sun ─────────────────────────────── */
+@keyframes festive-sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  45%, 55% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+.festive-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: festive-sparkle 3.4s ease-in-out infinite;
+}
+
+/* ── Holly on the Book Now button ───────────────────────────────── */
+.festive-holly {
+  left: -12px;
+  top: -9px;
+  width: 26px;
+  height: 18px;
+}
+
+@media (max-width: 639px) {
+  .festive-holly {
+    left: -10px;
+    top: -8px;
+    width: 22px;
+    height: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-bulb {
+    animation: none;
+    opacity: 0.9;
+  }
+
+  .festive-sparkle {
+    animation: none;
+    opacity: 0.9;
+    transform: none;
+  }
+}
