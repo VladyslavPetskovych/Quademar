@@ -13,6 +13,7 @@ function getByPath(obj, path) {
   return cur
 }
 
+
 function readStoredLocale() {
   try {
     const v = localStorage.getItem(LOCALE_STORAGE_KEY)
