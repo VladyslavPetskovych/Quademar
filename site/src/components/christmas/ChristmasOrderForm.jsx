@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CHRISTMAS_ORDER, CONTACT } from '../../config/site'
+import { CHRISTMAS_ORDER } from '../../config/site'
 import { isPhone } from '../../lib/phone'
 
 const ERRORS = {
@@ -200,13 +200,13 @@ export default function ChristmasOrderForm() {
         {status === 'loading' ? 'Надсилаємо…' : 'Надіслати заявку'}
       </button>
 
-      <p className="mt-6 text-[15px] leading-relaxed text-[#4a4540]">
+      <p className="mt-6 text-[17px] leading-relaxed text-[#4a4540]">
         Або зателефонуйте нам:{' '}
         <a
-          href={CONTACT.phoneHref}
-          className="whitespace-nowrap font-medium text-[#0a3f35] underline-offset-4 hover:underline"
+          href={CHRISTMAS_ORDER.phoneHref}
+          className="inline-block whitespace-nowrap py-1.5 font-medium text-[#0a3f35] underline underline-offset-4 hover:no-underline"
         >
-          {CONTACT.phoneDisplay}
+          {CHRISTMAS_ORDER.phoneDisplay}
         </a>
       </p>
     </form>

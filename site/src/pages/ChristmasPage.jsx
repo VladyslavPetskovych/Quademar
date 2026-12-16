@@ -1,32 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import treeTable from '../assets/christmas/tree-table.webp'
-import treeTableSmall from '../assets/christmas/tree-table-720.webp'
-import kovbasa from '../assets/christmas/kovbasa.webp'
-import kovbasaSmall from '../assets/christmas/kovbasa-720.webp'
-import holubtsi from '../assets/christmas/holubtsi.webp'
-import holubtsiSmall from '../assets/christmas/holubtsi-720.webp'
-import ribs from '../assets/christmas/ribs.webp'
-import ribsSmall from '../assets/christmas/ribs-720.webp'
-import desserts from '../assets/christmas/desserts.webp'
-import dessertsSmall from '../assets/christmas/desserts-720.webp'
-import kutia from '../assets/christmas/kutia.webp'
-import kutiaSmall from '../assets/christmas/kutia-720.webp'
-import varenyky from '../assets/christmas/varenyky.webp'
-import varenykySmall from '../assets/christmas/varenyky-720.webp'
-import tableSmall from '../assets/christmas/table-720.webp'
-import salo from '../assets/christmas/salo.webp'
-import saloSmall from '../assets/christmas/salo-720.webp'
-import herring from '../assets/christmas/herring.webp'
-import herringSmall from '../assets/christmas/herring-720.webp'
-import festiveTable from '../assets/christmas/festive-table.webp'
-import festiveTableSmall from '../assets/christmas/festive-table-720.webp'
-import eveningTable from '../assets/christmas/evening-table.webp'
-import eveningTableSmall from '../assets/christmas/evening-table-720.webp'
 import tableVideo from '../assets/christmas/christmas-table.mp4'
 import ChristmasOrderForm from '../components/christmas/ChristmasOrderForm'
 import EmbroideryBand from '../components/christmas/EmbroideryBand'
 import { BASKET, CHRISTMAS_ORDERS_END_AT, EXTRAS } from '../config/christmas'
+import { CHRISTMAS_ORDER } from '../config/site'
 import './ChristmasPage.css'
+
+const PHOTOS = import.meta.glob('../assets/christmas/*.webp', { eager: true, import: 'default' })
+const photoUrl = (name, width) => PHOTOS[`../assets/christmas/${name}-${width}.webp`]
+
+/** `src` + `srcSet` for a photo; every one ships 1024, 1440, and 2048 px wide. */
+const photoSource = (name) => ({
+  src: photoUrl(name, 1440),
+  srcSet: [1024, 1440, 2048].map((w) => `${photoUrl(name, w)} ${w}w`).join(', '),
+})
 
 const ORDER_ID = 'order'
 const MENU_ID = 'menu'
@@ -36,14 +23,10 @@ const container = 'mx-auto w-full max-w-[1240px] px-5 md:px-8'
 const ctaClass =
   'inline-flex min-h-[54px] items-center justify-center rounded-full px-6 text-[16px] sm:px-9 font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
 
-/** Every photo ships in two widths: 720px and 1400px. */
-const srcSet = (small, large) => `${small} 720w, ${large} 1400w`
-
-function Photo({ src, small, sizes, alt, className = '' }) {
+function Photo({ name, sizes, alt, className = '' }) {
   return (
     <img
-      src={src}
-      srcSet={srcSet(small, src)}
+      {...photoSource(name)}
       sizes={sizes}
       alt={alt}
       loading="lazy"
@@ -137,7 +120,7 @@ function TableVideo() {
       <video
         ref={ref}
         src={tableVideo}
-        poster={tableSmall}
+        poster={photoUrl('table', 1024)}
         muted
         loop
         playsInline
@@ -167,12 +150,11 @@ function Hero({ closed }) {
       {/* Phones: the photo sits below the text and fades into the green. Desktop: right half. */}
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[min(118vw,680px)] lg:relative lg:inset-auto lg:z-0 lg:order-2 lg:h-auto">
         <img
-          src={festiveTable}
-          srcSet={srcSet(festiveTableSmall, festiveTable)}
+          {...photoSource('festive-table')}
           sizes="(min-width: 1024px) 46vw, 100vw"
           alt="Різдвяний стіл зі свічками, узваром, пампухами, кутею та маковим рулетом на вишитому рушнику"
-          width={1400}
-          height={2396}
+          width={2048}
+          height={3504}
           fetchPriority="high"
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-bottom"
@@ -183,7 +165,7 @@ function Hero({ closed }) {
         />
       </div>
 
-      <div className="flex flex-col px-5 pb-[min(104vw,600px)] pt-10 md:px-8 lg:order-1 lg:pb-12 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-14 lg:pt-12">
+      <div className="flex flex-col px-5 pb-[min(115vw,665px)] pt-10 md:px-8 lg:order-1 lg:pb-12 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-14 lg:pt-12">
         <div className="lg:my-auto">
           <h1 className="font-cormorant text-[clamp(2.75rem,12.5vw,4.25rem)] leading-[1.08] lg:text-[clamp(3.75rem,5.4vw,5.5rem)]">
             Різдвяний кошик
@@ -224,6 +206,17 @@ function Hero({ closed }) {
               ? 'Прийом замовлень завершено.'
               : 'Передзамовлення вже відкрито! Замовлення приймаємо до 22 грудня включно.'}
           </p>
+          {!closed && (
+            <p className="mt-2 text-[17px] leading-relaxed text-white">
+              Телефон для замовлень:{' '}
+              <a
+                href={CHRISTMAS_ORDER.phoneHref}
+                className="inline-block whitespace-nowrap py-1.5 font-medium text-[#e8c98d] underline underline-offset-4 hover:no-underline"
+              >
+                {CHRISTMAS_ORDER.phoneDisplay}
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -309,8 +302,7 @@ export default function ChristmasPage() {
 
             <div className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
               <Photo
-                src={kovbasa}
-                small={kovbasaSmall}
+                name="kovbasa"
                 sizes="(min-width: 1024px) 500px, 100vw"
                 alt="Домашня ковбаса, запечена кільцем, та нарізані ковбаски із зеленню"
                 className="aspect-[4/5]"
@@ -321,15 +313,13 @@ export default function ChristmasPage() {
             <div className="mt-16 grid items-center gap-8 md:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
               <div className="grid grid-cols-2 items-start gap-3 md:gap-5 lg:order-2">
                 <Photo
-                  src={holubtsi}
-                  small={holubtsiSmall}
+                  name="holubtsi"
                   sizes="(min-width: 1024px) 310px, 50vw"
                   alt="Голубці в томатному соусі та оселедець під шубою"
                   className="aspect-[3/4]"
                 />
                 <Photo
-                  src={ribs}
-                  small={ribsSmall}
+                  name="ribs"
                   sizes="(min-width: 1024px) 310px, 50vw"
                   alt="Запечені свинячі ребра та запечене курча біля ялинки"
                   className="mt-8 aspect-[3/4] md:mt-14"
@@ -342,8 +332,7 @@ export default function ChristmasPage() {
 
             <div className="mt-16 grid items-center gap-8 md:mt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
               <Photo
-                src={desserts}
-                small={dessertsSmall}
+                name="desserts"
                 sizes="(min-width: 1024px) 500px, 100vw"
                 alt="Пампухи в цукровій пудрі, маковий рулет та глечик узвару"
                 className="aspect-[4/5]"
@@ -355,12 +344,11 @@ export default function ChristmasPage() {
 
         <section aria-label="Фото та відео страв" className="pb-16 md:pb-24">
           <div className={`${container} grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4`}>
-            <Photo src={kutia} small={kutiaSmall} sizes="(min-width: 1024px) 280px, 50vw" alt="Різдвяна кутя з червоною смородиною та м’ятою" className="aspect-[3/4]" />
+            <Photo name="kutia" sizes="(min-width: 1024px) 280px, 50vw" alt="Різдвяна кутя з червоною смородиною та м’ятою" className="aspect-[3/4]" />
             <TableVideo />
-            <Photo src={varenyky} small={varenykySmall} sizes="(min-width: 1024px) 280px, 50vw" alt="Вареники зі сметаною та кропом" className="aspect-[3/4]" />
+            <Photo name="varenyky" sizes="(min-width: 1024px) 280px, 50vw" alt="Вареники зі сметаною та кропом" className="aspect-[3/4]" />
             <Photo
-              src={treeTable}
-              small={treeTableSmall}
+              name="tree-table"
               sizes="(min-width: 1024px) 280px, 50vw"
               alt="Ялинка з вогниками, а перед нею стіл із кутею, домашньою ковбасою, пампухами та оселедцем під шубою"
               className="aspect-[3/4] object-bottom"
@@ -377,8 +365,7 @@ export default function ChristmasPage() {
               <div className="flex flex-col gap-10">
                 <ExtrasGroup group={EXTRAS[0]} />
                 <Photo
-                  src={salo}
-                  small={saloSmall}
+                  name="salo"
                   sizes="(min-width: 768px) 50vw, 100vw"
                   alt="Асорті сала з житніми грінками, двома соусами"
                   className="aspect-[4/3] object-[50%_80%]"
@@ -386,8 +373,7 @@ export default function ChristmasPage() {
               </div>
               <div className="flex flex-col gap-10">
                 <Photo
-                  src={herring}
-                  small={herringSmall}
+                  name="herring"
                   sizes="(min-width: 768px) 50vw, 100vw"
                   alt="Оселедець із маринованою цибулею та картоплею"
                   className="aspect-[4/3] object-bottom max-md:hidden"
@@ -403,8 +389,7 @@ export default function ChristmasPage() {
           <div className="lg:grid lg:grid-cols-2">
             <div className="relative aspect-[4/5] max-h-[560px] w-full overflow-hidden lg:aspect-auto lg:max-h-none">
               <img
-                src={eveningTable}
-                srcSet={srcSet(eveningTableSmall, eveningTable)}
+                {...photoSource('evening-table')}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 alt="Вареники, запечені ребра, курча та хліб на столі біля ялинки з вогниками"
                 loading="lazy"

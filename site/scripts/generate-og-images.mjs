@@ -40,7 +40,7 @@ const GOLF_SOURCE = join(siteRoot, 'src/assets/moments/golf/course-sunset.webp')
 
 /** Three portrait photos side by side for `/christmas` (phone shots are too narrow to crop wide). */
 const CHRISTMAS_SOURCES = ['festive-table', 'tree-table', 'kovbasa'].map((name) =>
-  join(siteRoot, `src/assets/christmas/${name}.webp`),
+  join(siteRoot, `src/assets/christmas/${name}-1440.webp`),
 )
 
 async function writeOg(sourceRel, outPath) {

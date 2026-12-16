@@ -129,8 +129,11 @@ export const NOCHEVIEJA_RESERVATION = {
 /**
  * Christmas basket requests (`/christmas`, Ukrainian page). Same inbox and FormSubmit activation
  * as NOCHEVIEJA_RESERVATION; `email` is again the public fallback address.
+ * `phone*` is the line for these orders, shown only on that page (not the hotel's CONTACT number).
  */
 export const CHRISTMAS_ORDER = {
+  phoneDisplay: '+34 624 687 109',
+  phoneHref: 'tel:+34624687109',
   email: 'info@hotelguardamar.com',
   cc: 'info@hotelguardamar.com',
   endpoint: 'https://formsubmit.co/ajax/peckovychv@gmail.com',
