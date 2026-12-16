@@ -16,6 +16,7 @@ export const ALL_ROUTES = [
   '/moments',
   '/moments/guardamar',
   '/moments/golf',
+  '/christmas',
   '/rules',
   '/terms',
   '/privacy',

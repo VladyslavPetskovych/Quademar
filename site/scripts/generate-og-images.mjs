@@ -1,6 +1,6 @@
 /**
- * Generates stable 1200×630 social/OG images for the suites listing, each room, and the golf
- * escape page into `public/og/`, so crawlers and link previews get a unique, cacheable image per
+ * Generates stable 1200×630 social/OG images for the suites listing, each room, the golf
+ * escape page, and the Christmas basket page into `public/og/`, so crawlers and link previews get a unique, cacheable image per
  * page (the SPA + prerender reference these via `roomOgImagePath` / `SUITES_OG_IMAGE_PATH` /
  * `GOLF_OG_IMAGE_PATH`).
  *
@@ -38,6 +38,11 @@ const SUITES_SOURCE = 'presidential/501A0809.JPG'
 /** Hero image for `/moments/golf` (absolute — lives outside `src/assets/suites`). */
 const GOLF_SOURCE = join(siteRoot, 'src/assets/moments/golf/course-sunset.webp')
 
+/** Three portrait photos side by side for `/christmas` (phone shots are too narrow to crop wide). */
+const CHRISTMAS_SOURCES = ['festive-table', 'tree-table', 'kovbasa'].map((name) =>
+  join(siteRoot, `src/assets/christmas/${name}.webp`),
+)
+
 async function writeOg(sourceRel, outPath) {
   const input = resolve(assetsDir, sourceRel)
   await sharp(input)
@@ -47,10 +52,22 @@ async function writeOg(sourceRel, outPath) {
     .toFile(outPath)
 }
 
+async function writeOgTriptych(sources, outPath) {
+  const width = OG_WIDTH / sources.length
+  const panels = await Promise.all(
+    sources.map((src) => sharp(src).resize(width, OG_HEIGHT, { fit: 'cover', position: 'south' }).toBuffer()),
+  )
+  await sharp({ create: { width: OG_WIDTH, height: OG_HEIGHT, channels: 3, background: '#062c26' } })
+    .composite(panels.map((input, i) => ({ input, left: i * width, top: 0 })))
+    .jpeg({ quality: 82, mozjpeg: true, progressive: true })
+    .toFile(outPath)
+}
+
 mkdirSync(roomsOutDir, { recursive: true })
 
 await writeOg(SUITES_SOURCE, join(outDir, 'suites-rooms.jpg'))
 await writeOg(GOLF_SOURCE, join(outDir, 'golf.jpg'))
+await writeOgTriptych(CHRISTMAS_SOURCES, join(outDir, 'christmas.jpg'))
 
 let count = 0
 for (const [slug, sourceRel] of Object.entries(ROOM_SOURCES)) {
@@ -58,4 +75,4 @@ for (const [slug, sourceRel] of Object.entries(ROOM_SOURCES)) {
   count += 1
 }
 
-console.log(`Generated OG images: 1 listing + ${count} rooms + golf → public/og (${OG_WIDTH}×${OG_HEIGHT})`)
+console.log(`Generated OG images: 1 listing + ${count} rooms + golf + christmas → public/og (${OG_WIDTH}×${OG_HEIGHT})`)

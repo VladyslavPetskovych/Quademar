@@ -13,6 +13,7 @@ const SpaPage = lazy(() => import('./pages/SpaPage'))
 const MomentsPage = lazy(() => import('./pages/MomentsPage'))
 const GuardamarPage = lazy(() => import('./pages/GuardamarPage'))
 const GolfPage = lazy(() => import('./pages/GolfPage'))
+const ChristmasPage = lazy(() => import('./pages/ChristmasPage'))
 const ContactsPage = lazy(() => import('./pages/ContactsPage'))
 const RoomDetailPage = lazy(() => import('./pages/RoomDetailPage'))
 const RulesPage = lazy(() => import('./pages/RulesPage'))
@@ -45,6 +46,7 @@ export default function App({ Router = BrowserRouter, routerProps }) {
                 <Route path="moments" element={<MomentsPage />} />
                 <Route path="moments/guardamar" element={<GuardamarPage />} />
                 <Route path="moments/golf" element={<GolfPage />} />
+                <Route path="christmas" element={<ChristmasPage />} />
                 <Route path="rules" element={<RulesPage />} />
                 <Route path="menu" element={<MenuPage />} />
                 <Route path="terms" element={<TermsPage />} />

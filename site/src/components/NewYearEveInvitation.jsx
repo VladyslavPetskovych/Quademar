@@ -7,6 +7,7 @@ import nocheviejaPoster from '../assets/nochevieja/nochevieja-2026-poster.webp'
 import navidadPoster from '../assets/nochevieja/navidad-2026-poster.webp'
 import anoNuevoPoster from '../assets/nochevieja/ano-nuevo-2027-poster.webp'
 import { useLanguage } from '../i18n/LanguageContext'
+import { isPhone } from '../lib/phone'
 
 const easeOut = [0.22, 1, 0.36, 1]
 
@@ -81,13 +82,6 @@ const slideVariants = {
   enter: (dir) => ({ opacity: 0, x: dir > 0 ? 80 : -80 }),
   center: { opacity: 1, x: 0 },
   exit: (dir) => ({ opacity: 0, x: dir > 0 ? -80 : 80 }),
-}
-
-/** Loose phone check: +, digits, spaces, dots, dashes, brackets — and 6–15 actual digits. */
-const PHONE_RE = /^\+?[\d\s().-]+$/
-const isPhone = (v) => {
-  const digits = v.replace(/\D/g, '').length
-  return PHONE_RE.test(v) && digits >= 6 && digits <= 15
 }
 
 /**

@@ -55,12 +55,13 @@ export function renderPage(url) {
 
 /** `<head>` values for `url` — the same resolution MainLayout applies in the browser. */
 export function pageHead(url, origin) {
-  const { title, description, keywords, path, ogImagePath } = resolvePageSeo(url, LOCALE, t)
+  const { title, description, keywords, path, ogImagePath, pageLocale } = resolvePageSeo(url, LOCALE, t)
   const ogImage = ogImagePath ? `${origin}${ogImagePath}` : null
   return {
     title,
     description,
     keywords,
+    pageLocale,
     canonical: `${origin}${path === '/' ? '/' : path}`,
     ogImage,
     ogImageAlt: ogImagePath ? title : SEO_OG_IMAGE.alt,

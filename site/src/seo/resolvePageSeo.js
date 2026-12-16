@@ -1,5 +1,6 @@
 import { getRoomBySlug } from '../../rooms'
 import { localizeRoom } from '../i18n/localizeRoom'
+import { CHRISTMAS_OG_IMAGE_PATH, CHRISTMAS_SEO } from '../config/christmas'
 import { GOLF_OG_IMAGE_PATH } from '../config/site'
 import { getRoomSeoCopy, roomOgImagePath, SUITES_OG_IMAGE_PATH } from './roomMeta'
 
@@ -24,6 +25,8 @@ export function resolvePageSeo(pathname, locale, t) {
   let keywords = t('seo.keywords')
   let ogImagePath = null
   let pageKind = 'default'
+  /** Set only by pages that exist in one fixed language, whatever the visitor's locale. */
+  let pageLocale = null
 
   if (path === '/contacts') {
     title = t('seo.titleContacts')
@@ -65,6 +68,10 @@ export function resolvePageSeo(pathname, locale, t) {
     description = t('seo.descriptionGolf')
     keywords = t('seo.keywordsGolf')
     ogImagePath = GOLF_OG_IMAGE_PATH
+  } else if (path === '/christmas') {
+    ;({ title, description, keywords } = CHRISTMAS_SEO)
+    ogImagePath = CHRISTMAS_OG_IMAGE_PATH
+    pageLocale = 'uk'
   } else if (path === '/moments') {
     title = t('seo.titleMoments')
     description = t('seo.descriptionMoments')
@@ -89,6 +96,7 @@ export function resolvePageSeo(pathname, locale, t) {
     path,
     ogImagePath,
     pageKind,
+    pageLocale,
     roomSlug: pageKind === 'roomDetail' ? path.slice('/suites-rooms/'.length).split('/')[0] : null,
   }
 }

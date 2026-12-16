@@ -12,7 +12,7 @@
 export const LANDING_ONLY_NAV = true
 
 /** Exact paths allowed in landing mode (no trailing slash). */
-const LANDING_ALLOWED = new Set(['/', '/contacts', '/rules', '/menu', '/terms', '/privacy', '/suites-rooms', '/restaurant-bar', '/moments'])
+const LANDING_ALLOWED = new Set(['/', '/contacts', '/rules', '/menu', '/terms', '/privacy', '/suites-rooms', '/restaurant-bar', '/moments', '/christmas'])
 
 /** Nav link ids that stay real links in landing mode (matches `NAV_LINKS` ids). */
 export const LANDING_UNLOCKED_NAV_IDS = new Set(['about', 'contacts', 'rules', 'terms', 'privacy', 'suites-rooms', 'restaurant-bar', 'moments'])
@@ -121,6 +121,16 @@ export const GOLF_ENQUIRY = {
  * shown to guests when sending fails — keep it the hotel's, not the personal inbox.
  */
 export const NOCHEVIEJA_RESERVATION = {
+  email: 'info@hotelguardamar.com',
+  cc: 'info@hotelguardamar.com',
+  endpoint: 'https://formsubmit.co/ajax/peckovychv@gmail.com',
+}
+
+/**
+ * Christmas basket requests (`/christmas`, Ukrainian page). Same inbox and FormSubmit activation
+ * as NOCHEVIEJA_RESERVATION; `email` is again the public fallback address.
+ */
+export const CHRISTMAS_ORDER = {
   email: 'info@hotelguardamar.com',
   cc: 'info@hotelguardamar.com',
   endpoint: 'https://formsubmit.co/ajax/peckovychv@gmail.com',

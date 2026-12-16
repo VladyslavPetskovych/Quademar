@@ -53,7 +53,7 @@ function injectRouteJsonLd(html, jsonLd) {
   return withoutRoute.replace('</head>', `\n    ${script}\n  </head>`)
 }
 
-function patchHtml(html, { title, description, keywords, canonical, ogImage, ogImageAlt, jsonLd }) {
+function patchHtml(html, { title, description, keywords, canonical, ogImage, ogImageAlt, jsonLd, pageLocale }) {
   let out = replaceTitle(html, title)
   out = replaceMeta(out, 'name', 'description', description)
   out = replaceMeta(out, 'name', 'keywords', keywords)
@@ -69,6 +69,11 @@ function patchHtml(html, { title, description, keywords, canonical, ogImage, ogI
   if (ogImageAlt) out = replaceMeta(out, 'property', 'og:image:alt', ogImageAlt)
   out = replaceCanonical(out, canonical)
   if (jsonLd) out = injectRouteJsonLd(out, jsonLd)
+  // The base HTML is English; the Christmas page is Ukrainian-only.
+  if (pageLocale === 'uk') {
+    out = out.replace('<html lang="en">', '<html lang="uk">')
+    out = replaceMeta(out, 'property', 'og:locale', 'uk_UA')
+  }
   return out
 }
 

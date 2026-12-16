@@ -1,3 +1,5 @@
+const OG_LOCALE = { en: 'en_GB', es: 'es_ES', uk: 'uk_UA' }
+
 const SEO_JSON_LD_ID = 'guardamar-seo-jsonld'
 
 function upsertMetaByName(name, content) {
@@ -78,7 +80,7 @@ export function syncDocumentMeta({
   upsertMetaByProperty('og:image:width', ogImageWidth)
   upsertMetaByProperty('og:image:height', ogImageHeight)
   upsertMetaByProperty('og:image:alt', ogImageAlt || title)
-  upsertMetaByProperty('og:locale', locale === 'es' ? 'es_ES' : 'en_GB')
+  upsertMetaByProperty('og:locale', OG_LOCALE[locale] ?? OG_LOCALE.en)
   upsertMetaByProperty('og:locale:alternate', locale === 'es' ? 'en_GB' : 'es_ES')
 
   upsertMetaByName('twitter:card', 'summary_large_image')

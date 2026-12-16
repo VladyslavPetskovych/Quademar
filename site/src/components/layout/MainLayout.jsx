@@ -49,7 +49,7 @@ export default function MainLayout() {
   }, [location.pathname])
 
   useEffect(() => {
-    const { title, description, keywords, path, ogImagePath } = resolvePageSeo(
+    const { title, description, keywords, path, ogImagePath, pageLocale } = resolvePageSeo(
       location.pathname,
       locale,
       t,
@@ -66,7 +66,7 @@ export default function MainLayout() {
       ogImageAlt,
       ogImageWidth: String(SEO_OG_IMAGE.width),
       ogImageHeight: String(SEO_OG_IMAGE.height),
-      locale,
+      locale: pageLocale ?? locale,
       siteName: CONTACT.hotelName,
     })
 
