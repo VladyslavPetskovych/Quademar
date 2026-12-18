@@ -150,14 +150,13 @@ function Hero({ closed }) {
       {/* Phones: the photo sits below the text and fades into the green. Desktop: right half. */}
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[min(118vw,680px)] lg:relative lg:inset-auto lg:z-0 lg:order-2 lg:h-auto">
         <img
-          {...photoSource('festive-table')}
-          sizes="(min-width: 1024px) 46vw, 100vw"
-          alt="Різдвяний стіл зі свічками, узваром, пампухами, кутею та маковим рулетом на вишитому рушнику"
-          width={2048}
-          height={3504}
+          src={photoUrl('main-dinner', 768)}
+          alt="Святковий стіл зі свічками та ялинковою композицією: сало, ребра, домашня ковбаса, деруни, оселедець з картоплею та мариновані овочі на вишитому рушнику"
+          width={768}
+          height={1024}
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-bottom"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_60%]"
         />
         <div
           className="absolute inset-0 bg-linear-to-b from-[#062c26] to-transparent to-30% lg:hidden"
