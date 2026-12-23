@@ -342,12 +342,47 @@ export default {
     intro:
       'En el corazón del Hotel Guardamar, Aristo reúne un comedor refinado, una terraza abierta al jardín y un bar sin prisas: un lugar para compartir los sabores del Mediterráneo, desde el primer café de la mañana hasta la última copa de la noche.',
 
+    breakfast: {
+      tag: 'Las mañanas en Aristo',
+      title: 'Desayunos',
+      intro:
+        'A la carta y preparado al momento: elija su plato y se lo servimos recién hecho en la mesa, con café y zumo natural.',
+      hours: 'A diario · 08:00 – 11:00',
+      dishes: [
+        { name: 'English Breakfast', desc: 'Desayuno inglés tradicional' },
+        {
+          name: 'Tostada Nórdica',
+          desc: 'Tostada de semillas con aguacate, queso crema, salmón ahumado y tomate rallado',
+        },
+        {
+          name: 'Tostada Campestre',
+          desc: 'Tostada de semillas con tomate rallado, tortilla francesa y verduras salteadas',
+        },
+        {
+          name: 'Tostada Clásica Saludable',
+          desc: 'Tostada de semillas con aguacate, jamón de York, queso fresco, huevo pochado y tomate rallado',
+        },
+        {
+          name: 'Tostada Catalana',
+          desc: 'Tostada catalana con jamón serrano, queso manchego y tomate rallado',
+        },
+        { name: 'Brunch Dulce & Salado', desc: 'Tortitas con frutos rojos, huevos revueltos y bacon' },
+      ],
+      price: '15 €',
+      priceUnit: 'por plato',
+      priceIncludes: 'Incluye café y zumo natural',
+      extrasLabel: 'Extras',
+      extras: 'Croissant, fruta fresca, yogur o tortitas',
+      drinksLabel: 'Para beber',
+      drinks: 'Café · Zumo natural · Té · Agua',
+    },
+
     restaurantTag: 'El restaurante',
     restaurantTitle: 'Restaurante Aristo',
     restaurantBody1:
       'Pensado para los verdaderos gourmets, Aristo celebra una cocina auténtica y generosa que fusiona las tradiciones españolas con los productos de la Costa Blanca. Entre la elegancia serena del comedor y la terraza inmersa en los jardines, cada mesa invita a detenerse y saborear el momento.',
     restaurantBody2:
-      'Nuestra cocina sigue las estaciones: un menú del día que cambia con el mercado, junto a los clásicos a la carta y una cuidada selección de vinos locales y españoles. El desayuno se sirve cada mañana para los huéspedes del hotel.',
+      'Nuestra cocina sigue las estaciones: un menú del día que cambia con el mercado, junto a los clásicos a la carta y una cuidada selección de vinos locales y españoles.',
     restaurantImageAlt: 'Elegante comedor de Aristo con lámparas de araña, columnas y mesas preparadas',
     restaurantInsetAlt: 'Amigos brindando con vino tinto sobre platos servidos en una mesa del comedor de Aristo',
     menuCta: 'Ver el menú de hoy',
@@ -506,6 +541,7 @@ export default {
       dining: {
         title: 'Desayuno y restauración',
         items: [
+          'El desayuno se sirve al momento en Aristo, a diario de 08:00 a 11:00. Elija un plato de nuestra carta de desayunos, con café y zumo natural.',
           'El desayuno y el régimen están incluidos según la tarifa que haya reservado — consulte su reserva o pregunte en recepción si tiene dudas.',
           'Las comidas que excedan el régimen contratado y las consumiciones del bar se cobran aparte.',
           'Indíquenos cualquier necesidad dietética o alergia y estaremos encantados de ayudarle.',

@@ -342,12 +342,38 @@ export default {
     intro:
       'At the heart of Hotel Guardamar, Aristo brings together a refined dining room, an open garden terrace, and an unhurried bar — a place to gather over Mediterranean flavours, from the first coffee of the morning to the last drink of the evening.',
 
+    breakfast: {
+      tag: 'Mornings at Aristo',
+      title: 'Breakfast',
+      intro:
+        'À la carte and made to order: choose your plate and we bring it freshly prepared to your table, with coffee and fresh juice.',
+      hours: 'Daily · 08:00 – 11:00',
+      dishes: [
+        { name: 'English Breakfast', desc: 'A traditional full English breakfast' },
+        { name: 'Tostada Nórdica', desc: 'Seed toast with avocado, cream cheese, smoked salmon & grated tomato' },
+        { name: 'Tostada Campestre', desc: 'Seed toast with grated tomato, French omelette & sautéed vegetables' },
+        {
+          name: 'Tostada Clásica Saludable',
+          desc: 'Seed toast with avocado, York ham, fresh cheese, poached egg & grated tomato',
+        },
+        { name: 'Tostada Catalana', desc: 'Catalan toast with Serrano ham, Manchego cheese & grated tomato' },
+        { name: 'Brunch Dulce & Salado', desc: 'Pancakes with berries, scrambled eggs & bacon' },
+      ],
+      price: '15 €',
+      priceUnit: 'per dish',
+      priceIncludes: 'Coffee & fresh juice included',
+      extrasLabel: 'Extras',
+      extras: 'Croissant, fresh fruit, yogurt or pancakes',
+      drinksLabel: 'To drink',
+      drinks: 'Coffee · Fresh juice · Tea · Water',
+    },
+
     restaurantTag: 'The Restaurant',
     restaurantTitle: 'Aristo Restaurant',
     restaurantBody1:
       'Designed for true gourmets, Aristo celebrates authentic and generous cuisine that blends Spanish traditions with Costa Blanca ingredients. Between the understated elegance of the dining room and the terrace immersed in the gardens, every table invites you to slow down and savour the moment.',
     restaurantBody2:
-      'Our kitchen follows the seasons: a daily menu that changes with the market, alongside à la carte classics and a considered list of local and Spanish wines. Breakfast is served each morning for house guests.',
+      'Our kitchen follows the seasons: a daily menu that changes with the market, alongside à la carte classics and a considered list of local and Spanish wines.',
     restaurantImageAlt: 'Elegant Aristo dining room with chandeliers, columns, and set tables',
     restaurantInsetAlt: 'Friends toasting with red wine over plated dishes at a set table in the Aristo dining room',
     menuCta: "See today's menu",
@@ -506,6 +532,7 @@ export default {
       dining: {
         title: 'Breakfast & Dining',
         items: [
+          'Breakfast is served to order at Aristo every day from 08:00 to 11:00. Choose a dish from our breakfast menu, with coffee and fresh juice.',
           'Breakfast and board are included according to the rate you booked — please check your reservation or ask reception if you are unsure.',
           'Meals beyond your chosen board, and items from the bar, are charged separately.',
           'Let us know of any dietary needs or allergies and we will be glad to help.',

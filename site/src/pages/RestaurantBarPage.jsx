@@ -55,6 +55,79 @@ function FeatureImages({ mainSrc, mainAlt, secondSrc, secondAlt, reverse, panelA
   )
 }
 
+/**
+ * Breakfast card: à la carte breakfast menu (one price per dish, coffee + juice included).
+ * Split card: green panel (title, price, hours, extras) beside the numbered dish list.
+ */
+function BreakfastMenu({ t }) {
+  const b = t('restaurant.breakfast')
+  const dishes = Array.isArray(b?.dishes) ? b.dishes : []
+
+  const label = 'font-sans text-[12px] font-medium uppercase tracking-[0.2em]'
+
+  return (
+    <motion.div
+      className="grid overflow-hidden rounded-sm shadow-[0_28px_70px_-44px_rgba(23,20,18,0.6)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, ease: easeSmooth }}
+    >
+      {/* Green panel: title, price, hours, extras */}
+      <div className="flex flex-col bg-[#0a3f35] px-7 py-9 text-white md:px-12 md:py-12">
+        <p className={`${label} text-white/60`}>{b.tag}</p>
+        <h2 className="mt-3 font-cormorant text-[44px] font-normal leading-none md:text-[56px]">{b.title}</h2>
+        <p className="mt-5 font-sans text-[17px] font-light leading-relaxed text-white/80 md:text-[18px]">{b.intro}</p>
+
+        {/* Price tag */}
+        <div className="mt-8 flex w-fit max-w-full items-stretch rounded-sm bg-[#faf7f0] text-[#0a3f35] shadow-[0_14px_34px_-18px_rgba(0,0,0,0.6)]">
+          <span className="flex items-center whitespace-nowrap px-5 font-cormorant text-[42px] leading-none md:px-6 md:text-[48px]">
+            {b.price}
+          </span>
+          <span className="flex flex-col justify-center gap-1 border-l border-dashed border-[#0a3f35]/25 px-5 py-3.5 md:px-6">
+            <span className={`${label} text-[#6e361b]`}>{b.priceUnit}</span>
+            <span className="font-sans text-[15px] font-normal leading-snug text-[#171412]/80">{b.priceIncludes}</span>
+          </span>
+        </div>
+        <p className={`mt-5 ${label} text-white/60`}>{b.hours}</p>
+
+        <dl className="mt-auto grid gap-5 border-t border-white/15 pt-7 max-lg:mt-8 sm:grid-cols-2 lg:grid-cols-1 lg:pt-8">
+          <div>
+            <dt className={`${label} text-white/55`}>{b.extrasLabel}</dt>
+            <dd className="mt-1.5 font-cormorant text-[21px] leading-snug md:text-[22px]">{b.extras}</dd>
+          </div>
+          <div>
+            <dt className={`${label} text-white/55`}>{b.drinksLabel}</dt>
+            <dd className="mt-1.5 font-cormorant text-[21px] leading-snug md:text-[22px]">{b.drinks}</dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* Cream panel: the menu */}
+      <ol className="bg-[#faf7f0] px-7 py-5 md:px-12 md:py-7">
+        {dishes.map((dish, i) => (
+          <li
+            key={dish.name}
+            className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-b border-[#171412]/10 py-5 last:border-b-0 md:grid-cols-[3rem_minmax(0,1fr)] md:py-6"
+          >
+            <span className="pt-1 font-cormorant text-[22px] leading-none text-[#6e361b]/70 md:text-[24px]">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 className="font-cormorant text-[26px] font-normal leading-tight text-[#171412] md:text-[30px]">
+                {dish.name}
+              </h3>
+              <p className="mt-1.5 font-sans text-[16px] font-light leading-relaxed text-[#57524e] md:text-[17px]">
+                {dish.desc}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </motion.div>
+  )
+}
+
 /** Alternating image + copy block (restaurant / bar). */
 function Feature({ reverse, tag, title, body, imageProps, action }) {
   return (
@@ -153,8 +226,13 @@ export default function RestaurantBarPage() {
           />
         </motion.header>
 
+        {/* Breakfast */}
+        <div id="breakfast" className="mt-8 scroll-mt-24 md:mt-10">
+          <BreakfastMenu t={t} />
+        </div>
+
         {/* Restaurant */}
-        <div className="mt-20 md:mt-28">
+        <div className="mt-14 md:mt-16">
           <Feature
             tag={t('restaurant.restaurantTag')}
             title={t('restaurant.restaurantTitle')}

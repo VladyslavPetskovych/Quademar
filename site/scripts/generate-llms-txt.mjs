@@ -134,6 +134,14 @@ ${roomSection}
 
 ${en.restaurant.intro}
 
+### ${en.restaurant.breakfast.title} (${en.restaurant.breakfast.hours})
+
+${en.restaurant.breakfast.intro}
+
+${en.restaurant.breakfast.dishes.map((d) => `- ${d.name}: ${d.desc} — ${en.restaurant.breakfast.price}`).join('\n')}
+
+Each dish ${en.restaurant.breakfast.price}, ${en.restaurant.breakfast.priceIncludes.toLowerCase()}. ${en.restaurant.breakfast.extrasLabel}: ${en.restaurant.breakfast.extras}. ${en.restaurant.breakfast.drinksLabel}: ${en.restaurant.breakfast.drinks}.
+
 ${en.restaurant.restaurantBody1}
 
 ${en.restaurant.restaurantBody2}
