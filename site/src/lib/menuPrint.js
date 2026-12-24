@@ -1,13 +1,10 @@
 import aristoLogoUrl from '../assets/logo/aristo-restaurant.png'
 import caslonRegularUrl from '../assets/fonts/big-caslon/fonnts.com-Big_Caslon_CC.woff2?url'
-import caslonItalicUrl from '../assets/fonts/big-caslon/fonnts.com-Big_Caslon_CC_Italic.woff2?url'
-import caslonBoldUrl from '../assets/fonts/big-caslon/fonnts.com-Big_Caslon_CC_Bold.woff2?url'
-import scriptFontUrl from '../assets/fonts/pinyon-script/PinyonScript-Regular.woff2?url'
 import { oliveBranchSvg, oliveSprigSvg } from './menuDecor'
 
 /**
  * Build a single-page A4 version of the daily menu — a faithful copy of the web menu
- * card (Aristo logo, Big Caslon dishes, Pinyon script headings, detailed olive-branch
+ * card (Aristo logo, Big Caslon date, Arial courses and dishes, detailed olive-branch
  * corners, sprig dividers, inner frame) — and open the browser's print dialog, from
  * which the user can "Save as PDF".
  *
@@ -41,12 +38,9 @@ const once = (url, mime) => {
 
 export async function printMenu({ hotelName, dateLabel, sections = [], included = [], priceLabel }) {
   // Inline the logo + fonts (best-effort — the PDF still works with system fallbacks).
-  const [logoData, caslon, caslonI, caslonB, pinyon] = await Promise.all([
+  const [logoData, caslon] = await Promise.all([
     once(aristoLogoUrl, 'image/png'),
     once(caslonRegularUrl, 'font/woff2'),
-    once(caslonItalicUrl, 'font/woff2'),
-    once(caslonBoldUrl, 'font/woff2'),
-    once(scriptFontUrl, 'font/woff2'),
   ])
 
   const branch = oliveBranchSvg({ color: '#7f8d6f', opacity: 0.5 })
@@ -67,14 +61,12 @@ export async function printMenu({ hotelName, dateLabel, sections = [], included 
   const priceHtml = priceLabel ? `<div class="price">${esc(priceLabel)}</div>` : ''
   const footHtml = incHtml || priceHtml ? `${divider}<div class="foot">${incHtml}${priceHtml}</div>` : ''
 
-  // Big Caslon (body) + Pinyon (headings) — mirrors the web menu exactly, with graceful fallbacks.
+  // Big Caslon for the date, Arial for everything you read — mirrors the web menu.
   const bcSerif = caslon ? "'Big Caslon CC', Georgia, serif" : 'Georgia, serif'
-  const scriptFont = pinyon ? "'Pinyon Script', cursive" : 'Georgia, serif'
-  const fontFaces =
-    (caslon ? `@font-face{font-family:'Big Caslon CC';src:url(${caslon}) format('woff2');font-weight:400;font-style:normal;}` : '') +
-    (caslonI ? `@font-face{font-family:'Big Caslon CC';src:url(${caslonI}) format('woff2');font-weight:400;font-style:italic;}` : '') +
-    (caslonB ? `@font-face{font-family:'Big Caslon CC';src:url(${caslonB}) format('woff2');font-weight:700;font-style:normal;}` : '') +
-    (pinyon ? `@font-face{font-family:'Pinyon Script';src:url(${pinyon}) format('woff2');font-weight:400;font-style:normal;}` : '')
+  const sans = "Arial, 'Helvetica Neue', Helvetica, sans-serif"
+  const fontFaces = caslon
+    ? `@font-face{font-family:'Big Caslon CC';src:url(${caslon}) format('woff2');font-weight:400;font-style:normal;}`
+    : ''
 
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
     <title>${esc(hotelName)} — ${esc(dateLabel)}</title>
@@ -102,17 +94,17 @@ export async function printMenu({ hotelName, dateLabel, sections = [], included 
       .flourish svg, .sprig svg { display: block; width: 100%; height: auto; }
       .courses { max-width: 118mm; margin: 15px auto 0; display: flex; flex-direction: column; }
       .course { text-align: center; }
-      .course h2 { font-family: ${scriptFont}; font-weight: 400; font-style: ${pinyon ? 'normal' : 'italic'};
-                   font-size: 37px; line-height: 1.06; color: #8f8274; }
-      .dish { font-family: ${bcSerif}; font-size: 19px; line-height: 1.42; color: #2b2622; margin-top: 5px; }
-      .or { font-family: ${bcSerif}; font-size: 13px; color: #a1988d; margin: 2px 0; }
+      .course h2 { font-family: ${sans}; font-style: normal; font-weight: 700;
+                   font-size: 14px; line-height: 1.3; text-transform: uppercase; letter-spacing: .18em; color: #6e361b; }
+      .dish { font-family: ${sans}; font-size: 16.5px; line-height: 1.42; color: #2b2622; margin-top: 5px; }
+      .or { font-family: ${sans}; font-size: 13px; color: #a1988d; margin: 2px 0; }
       .div { display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 78mm; margin: 12px auto; }
       .div .rule { flex: 1; height: 3px;
              background-image: radial-gradient(circle, rgba(110,54,27,.34) 1.3px, transparent 1.6px);
              background-size: 9px 3px; background-repeat: repeat-x; background-position: center; }
       .div .sprig { width: 32px; flex: 0 0 auto; }
-      .foot { text-align: center; font-family: ${bcSerif}; font-size: 16px; line-height: 1.5; color: #33302c; margin-top: 12px; }
-      .price { font-family: ${bcSerif}; font-weight: 700; font-size: 20.5px; color: #6e361b; margin-top: 5px; letter-spacing: .02em; }
+      .foot { text-align: center; font-family: ${sans}; font-size: 14.5px; line-height: 1.5; color: #33302c; margin-top: 12px; }
+      .price { font-family: ${sans}; font-weight: 700; font-size: 19px; color: #6e361b; margin-top: 5px; letter-spacing: .02em; }
     </style></head>
     <body><div class="page">
       <span class="br tl">${branch}</span>

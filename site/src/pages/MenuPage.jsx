@@ -54,14 +54,14 @@ function OrnamentDivider({ className = '' }) {
 function MenuSection({ title, items, index }) {
   return (
     <motion.article className="text-center" variants={fadeUp} custom={index}>
-      <h2 className="font-script text-[38px] leading-[1.15] text-[#8f8274] md:text-[45px]">{title}</h2>
-      <ul className="mt-2.5">
+      <h2 className="font-['Arial',_'Helvetica_Neue',_Helvetica,_sans-serif] text-[15px] font-bold uppercase tracking-[0.18em] text-[#6e361b] md:text-[16px]">{title}</h2>
+      <ul className="mt-3">
         {items.map((item, i) => (
           <li key={i}>
             {i > 0 && (
-              <div className="my-1 font-cormorant text-[15px] leading-tight text-[#a1988d]">/</div>
+              <div className="my-1.5 font-['Arial',_'Helvetica_Neue',_Helvetica,_sans-serif] text-[13px] leading-tight text-[#a1988d]">/</div>
             )}
-            <div className="font-cormorant text-[20px] leading-[1.6] text-[#2b2622] md:text-[21px]">
+            <div className="font-['Arial',_'Helvetica_Neue',_Helvetica,_sans-serif] text-[18px] leading-[1.5] text-[#2b2622] md:text-[19px]">
               {item}
             </div>
           </li>
@@ -194,12 +194,12 @@ export default function MenuPage() {
                 {(includedLabels.length > 0 || priceLabel) && (
                   <>
                     <OrnamentDivider className="mt-9" />
-                    <div className="mt-6 text-center font-cormorant text-[17px] leading-relaxed text-[#33302c] md:text-[18px]">
+                    <div className="mt-6 text-center font-['Arial',_'Helvetica_Neue',_Helvetica,_sans-serif] text-[16px] leading-relaxed text-[#33302c] md:text-[17px]">
                       {includedLabels.map((label, i) => (
                         <p key={i}>{label}</p>
                       ))}
                       {priceLabel && (
-                        <p className="mt-2 font-cormorant text-[21px] font-bold tracking-[0.02em] text-[#6e361b] md:text-[23px]">
+                        <p className="mt-2 font-['Arial',_'Helvetica_Neue',_Helvetica,_sans-serif] text-[21px] font-bold tracking-[0.02em] text-[#6e361b] md:text-[22px]">
                           {priceLabel}
                         </p>
                       )}
