@@ -4,7 +4,6 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { NOCHEVIEJA_RESERVATION } from '../config/site'
 import nocheviejaPoster from '../assets/nochevieja/nochevieja-2026-poster.webp'
-import navidadPoster from '../assets/nochevieja/navidad-2026-poster.webp'
 import anoNuevoPoster from '../assets/nochevieja/ano-nuevo-2027-poster.webp'
 import { useLanguage } from '../i18n/LanguageContext'
 import { isPhone } from '../lib/phone'
@@ -30,17 +29,6 @@ const SWIPE_VELOCITY = 400
  * `endsAt` (local time). `event` is what the reservation e-mail says the request is for.
  */
 const SLIDES = [
-  {
-    key: 'navidad',
-    src: navidadPoster,
-    width: 1024,
-    height: 1534,
-    altKey: 'nochevieja.navidadAlt',
-    leadKey: 'nochevieja.formLeadNavidad',
-    event: 'Comida de Navidad · Restaurante Aristo · 25/12/2026',
-    subject: 'Reserva Comida de Navidad 2026',
-    endsAt: new Date(2026, 11, 26, 0, 0, 0),
-  },
   {
     key: 'nochevieja',
     src: nocheviejaPoster,
