@@ -28,6 +28,7 @@ const SECTION_IDS = [
   'quietConduct',
   'smoking',
   'children',
+  'pets',
   'poolSpa',
   'dining',
   'safety',

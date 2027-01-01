@@ -518,6 +518,13 @@ export default {
           'Children must be supervised by an adult at all times, especially in the pool and spa areas.',
         ],
       },
+      pets: {
+        title: 'Pets',
+        items: [
+          'Pets are not allowed anywhere on the premises, including rooms, terraces, the pool area, the restaurant, and the bar.',
+          'Guide and assistance dogs are the only exception, as provided by law.',
+        ],
+      },
       poolSpa: {
         title: 'Pool & Spa',
         items: [

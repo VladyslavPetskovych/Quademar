@@ -95,6 +95,7 @@ export function buildIndexJsonLdGraph({ origin, contact, seo }) {
         priceRange: '€€',
         checkinTime,
         checkoutTime,
+        petsAllowed: false,
         currenciesAccepted: 'EUR',
         paymentAccepted: 'Credit card, Debit card',
         availableLanguage: ['English', 'Spanish'],

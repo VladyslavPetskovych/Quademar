@@ -527,6 +527,13 @@ export default {
           'Los niños deben estar supervisados por un adulto en todo momento, especialmente en la piscina y el spa.',
         ],
       },
+      pets: {
+        title: 'Mascotas',
+        items: [
+          'No se admiten mascotas en ninguna zona del establecimiento, incluidas las habitaciones, las terrazas, la piscina, el restaurante y el bar.',
+          'La única excepción son los perros guía y de asistencia, conforme a la ley.',
+        ],
+      },
       poolSpa: {
         title: 'Piscina y spa',
         items: [
